@@ -11,17 +11,29 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+#ifdef _WIN32
 #include <windows.h>   /* Sleep() */
+#else
+#include <time.h>      /* nanosleep() */
+#endif
 
 /* Cores ANSI (bonus: celulas vivas exibidas em verde) */
 #define COR_VERDE "\033[32m"
 #define COR_RESET "\033[0m"
 
 /* =====================================================
-   pausar: aguarda 'ms' milissegundos usando Sleep()
+   pausar: aguarda 'ms' milissegundos
+   (Sleep() no Windows, nanosleep() no Linux/macOS)
    ===================================================== */
 void pausar(int ms) {
+#ifdef _WIN32
     Sleep(ms);
+#else
+    struct timespec ts;
+    ts.tv_sec = ms / 1000;
+    ts.tv_nsec = (long)(ms % 1000) * 1000000L;
+    nanosleep(&ts, NULL);
+#endif
 }
 
 /* =====================================================
@@ -32,8 +44,16 @@ void pausar(int ms) {
 int** alocarMatriz(int linhas, int colunas) {
     int i;
     int **m = (int**) malloc(linhas * sizeof(int*));
+    if (m == NULL) {
+        printf("Erro: falha ao alocar memoria.\n");
+        exit(1);
+    }
     for (i = 0; i < linhas; i++) {
         m[i] = (int*) calloc(colunas, sizeof(int));
+        if (m[i] == NULL) {
+            printf("Erro: falha ao alocar memoria.\n");
+            exit(1);
+        }
     }
     return m;
 }

@@ -1,4 +1,4 @@
-# Jogo da Vida de Conway — Simulação em C
+# Jogo da Vida de Conway: Simulação em C
 
 ## Descrição do projeto
 
@@ -16,9 +16,9 @@ O estado inicial é lido de um arquivo `.vid`, cujo cabeçalho traz o número de
 - Célula **viva** com menos de 2 ou mais de 3 vizinhos → morre
 - Célula **morta** com exatamente 3 vizinhos vivos → nasce
 
-## Limitação técnica
+## Compatibilidade
 
-**Compatível apenas com Windows.** O controle de tempo entre gerações usa `Sleep()` da API do Windows (`windows.h`), sem fallback POSIX — o programa não compila em Linux ou macOS sem adaptação.
+Compila no Windows, Linux e macOS: a pausa entre gerações usa `Sleep()` no Windows e `nanosleep()` nos demais sistemas (selecionado por `#ifdef _WIN32`). Falhas de alocação de memória são verificadas e encerram o programa com mensagem de erro.
 
 ## Como usar
 
@@ -27,11 +27,23 @@ gcc -Wall -Wextra -o jogovida jogovida.c
 ./jogovida
 ```
 
-O programa solicita o nome do arquivo de entrada e a quantidade de gerações a simular.
+O programa solicita o nome do arquivo de entrada e a quantidade de gerações a simular. Para testar, use um dos arquivos da pasta `exemplos/`:
+
+```
+Nome do arquivo: exemplos/estado2.vid
+Quantidade de geracoes: 105
+```
+
+| Arquivo | Tamanho | Padrão |
+| --- | --- | --- |
+| `estado0.vid` | 20 x 30 | osciladores e padrões estáticos |
+| `estado1.vid` | 25 x 25 | planadores |
+| `estado2.vid` | 30 x 40 | glider gun |
+| `estado3.vid` | 80 x 120 | grade grande com várias armas de planadores |
 
 ## Disciplina
 
-Programação Imperativa — PUCPR, 2026
+Programação Imperativa, PUCPR, 2026
 
 ## Tecnologias utilizadas
 
@@ -39,7 +51,8 @@ Programação Imperativa — PUCPR, 2026
 
 ## Estrutura do repositório
 
-- `jogovida.c` — código-fonte da simulação.
+- `jogovida.c`: código-fonte da simulação.
+- `exemplos/`: arquivos `.vid` de estado inicial para teste.
 
 ## Contexto acadêmico
 
